@@ -43,7 +43,7 @@ F.forEach((x,i)=>{x.oninput=()=>{x.value=x.value.replace(/[٠-٩]/g,c=>c.charCod
 function roses(n){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='rose';s.textContent=['🌹','🌹','🥀','🌸'][i%4];s.style.cssText='left:'+Math.random()*95+'%;font-size:'+(18+Math.random()*16)+'px;animation-duration:'+(4+Math.random()*4)+'s;animation-delay:'+Math.random()*3+'s';s.onanimationend=()=>s.remove();document.body.append(s)}}
 let tm;$('en').onclick=()=>{$('en').disabled=true;document.querySelector('.hint').remove();setTimeout(()=>{$('l').style.display='grid';roses(28);tm=setTimeout(()=>show('p3'),9000)},700)};
 $('nx').onclick=()=>{clearTimeout(tm);show('p3')};
-function tick(){let s=Math.max(0,(Date.now()-new Date(2025,2,6))/1000|0);
+function tick(){let s=Math.max(0,(Date.now()-new Date(2025,1,6))/1000|0);
 $('t').innerHTML=[[86400,'Days'],[3600,'Hours'],[60,'Minutes'],[1,'Seconds']].map(([n,l])=>{const q=s/n|0;s%=n;return '<div><b>'+q+'</b>'+l+'</div>'}).join('')}
 tick();setInterval(tick,1000);
 </script>
