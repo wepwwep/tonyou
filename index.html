@@ -37,13 +37,13 @@ input,button{font:inherit;color:#fff;background:none;border:0;padding:8px 26px;t
 <script>
 const $=i=>document.getElementById(i),show=i=>{if(i=='p3'){roses(22);setInterval(()=>roses(3),2500)}document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==i));scrollTo(0,0)};
 const F=[...document.querySelectorAll('#d input')];
-function chk(){if(F.map(x=>Number(x.value)).join('-')=='1-1-2026'){$('song').play().catch(()=>{});show('p2')}else $('e').textContent='نسيتي ولا إيه؟ 🥺'}
+function chk(){if(F.map(x=>Number(x.value)).join('-')=='6-2-2025'){$('song').play().catch(()=>{});show('p2')}else $('e').textContent='نسيتي ولا إيه؟ 🥺'}
 $('go').onclick=chk;
 F.forEach((x,i)=>{x.oninput=()=>{x.value=x.value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/\D/g,'');if(i<2&&(x.value.length==2||Number(x.value)>[3,1][i]))F[i+1].focus()};x.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();i<2?F[i+1].focus():chk()}}});
 function roses(n){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='rose';s.textContent=['🌹','🌹','🥀','🌸'][i%4];s.style.cssText='left:'+Math.random()*95+'%;font-size:'+(18+Math.random()*16)+'px;animation-duration:'+(4+Math.random()*4)+'s;animation-delay:'+Math.random()*3+'s';s.onanimationend=()=>s.remove();document.body.append(s)}}
 let tm;$('en').onclick=()=>{$('en').disabled=true;document.querySelector('.hint').remove();setTimeout(()=>{$('l').style.display='grid';roses(28);tm=setTimeout(()=>show('p3'),9000)},700)};
 $('nx').onclick=()=>{clearTimeout(tm);show('p3')};
-function tick(){let s=Math.max(0,(Date.now()-new Date(2025,5,2))/1000|0);
+function tick(){let s=Math.max(0,(Date.now()-new Date(2025,2,6))/1000|0);
 $('t').innerHTML=[[86400,'Days'],[3600,'Hours'],[60,'Minutes'],[1,'Seconds']].map(([n,l])=>{const q=s/n|0;s%=n;return '<div><b>'+q+'</b>'+l+'</div>'}).join('')}
 tick();setInterval(tick,1000);
 </script>
